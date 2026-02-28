@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UUID Generator</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>UUID Generator</h1>
+      <p class="subtitle">UUID v1 / v4, batch generate, copy, history</p>
+    </header>
+
+    <section class="panel controls">
+      <label for="versionSelect">Version</label>
+      <select id="versionSelect">
+        <option value="v4" selected>UUID v4 (random)</option>
+        <option value="v1">UUID v1 (time-based)</option>
+      </select>
+
+      <label for="batchCount">Batch Count</label>
+      <input id="batchCount" type="number" min="1" max="500" value="1">
+
+      <div class="row">
+        <button id="generateBtn" class="primary">Generate</button>
+        <button id="copyLatestBtn">Copy Latest</button>
+        <button id="copyAllBtn">Copy All</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <label for="output">Output</label>
+      <textarea id="output" rows="8" readonly></textarea>
+      <p id="status" class="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel">
+      <div class="row between">
+        <h2>History</h2>
+        <button id="clearHistoryBtn" class="danger">Clear History</button>
+      </div>
+      <ul id="historyList" class="history"></ul>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>
