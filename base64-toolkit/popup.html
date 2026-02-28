@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Base64 Toolkit</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-row">
+        <div class="brand-badge">64</div>
+        <div>
+          <h1>Base64 Toolkit</h1>
+          <p class="hero-subtitle">Local encoder and decoder for text, image, and URL.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Tab Navigation -->
+    <div class="tabs">
+      <button class="tab active" data-tab="text">Text</button>
+      <button class="tab" data-tab="image">Image</button>
+      <button class="tab" data-tab="url">URL</button>
+    </div>
+
+    <!-- Text Encoding Section -->
+    <div id="text-tab" class="tab-content active">
+      <div class="section">
+        <h3>Text → Base64</h3>
+        <div class="input-group">
+          <label for="text-input">Input Text:</label>
+          <select id="text-encoding" class="encoding-select">
+            <option value="utf-8">UTF-8</option>
+            <option value="ascii">ASCII</option>
+          </select>
+        </div>
+        <textarea id="text-input" placeholder="Enter text to encode..."></textarea>
+        <div class="button-row">
+          <button id="encode-text" class="btn primary">Encode to Base64</button>
+        </div>
+        <div class="output-group">
+          <label>Base64 Result:</label>
+          <textarea id="text-encoded-output" readonly placeholder="Encoded result will appear here..."></textarea>
+          <button id="copy-text-encoded" class="btn copy-btn" data-target="text-encoded-output">Copy</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Base64 → Text</h3>
+        <textarea id="base64-input" placeholder="Enter Base64 to decode..."></textarea>
+        <div class="button-row">
+          <button id="decode-base64" class="btn primary">Decode to Text</button>
+        </div>
+        <div class="output-group">
+          <label>Decoded Text:</label>
+          <textarea id="base64-decoded-output" readonly placeholder="Decoded result will appear here..."></textarea>
+          <button id="copy-base64-decoded" class="btn copy-btn" data-target="base64-decoded-output">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Encoding Section -->
+    <div id="image-tab" class="tab-content">
+      <div class="section">
+        <h3>Image → Base64</h3>
+        <div id="image-drop-zone" class="drop-zone">
+          <div class="drop-zone-content">
+            <span class="drop-icon">UPLOAD</span>
+            <p>Drag & drop an image here</p>
+            <p class="small">or click to select</p>
+          </div>
+          <input type="file" id="image-input" accept="image/*" hidden>
+        </div>
+        <div id="image-preview" class="image-preview hidden">
+          <img id="preview-img" alt="Preview">
+          <button id="clear-image" class="btn small">Clear</button>
+        </div>
+        <div class="button-row">
+          <button id="encode-image" class="btn primary" disabled>Convert to Base64</button>
+        </div>
+        <div class="output-group">
+          <label>Base64 Data URL:</label>
+          <textarea id="image-encoded-output" readonly placeholder="Encoded image will appear here..."></textarea>
+          <button id="copy-image-encoded" class="btn copy-btn" data-target="image-encoded-output">Copy</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Base64 → Image</h3>
+        <textarea id="base64-image-input" placeholder="Paste Base64 image data (data:image/...)..."></textarea>
+        <div class="button-row">
+          <button id="decode-image" class="btn primary">Decode Image</button>
+        </div>
+        <div class="output-group">
+          <label>Decoded Image:</label>
+          <div id="decoded-image-preview" class="decoded-image-container">
+            <p class="placeholder-text">Decoded image will appear here...</p>
+          </div>
+          <button id="download-decoded-image" class="btn" disabled>Download Image</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- URL Encoding Section -->
+    <div id="url-tab" class="tab-content">
+      <div class="section">
+        <h3>URL Encode</h3>
+        <textarea id="url-input" placeholder="Enter text or URL to encode..."></textarea>
+        <div class="button-row">
+          <button id="encode-url" class="btn primary">Encode URL</button>
+        </div>
+        <div class="output-group">
+          <label>Encoded URL:</label>
+          <textarea id="url-encoded-output" readonly placeholder="Encoded result will appear here..."></textarea>
+          <button id="copy-url-encoded" class="btn copy-btn" data-target="url-encoded-output">Copy</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>URL Decode</h3>
+        <textarea id="url-encoded-input" placeholder="Enter URL-encoded text to decode..."></textarea>
+        <div class="button-row">
+          <button id="decode-url" class="btn primary">Decode URL</button>
+        </div>
+        <div class="output-group">
+          <label>Decoded URL:</label>
+          <textarea id="url-decoded-output" readonly placeholder="Decoded result will appear here..."></textarea>
+          <button id="copy-url-decoded" class="btn copy-btn" data-target="url-decoded-output">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>All processing is done locally. Your data stays private.</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

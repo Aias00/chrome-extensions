@@ -1,0 +1,373 @@
+:root {
+  --bg: #f3f6fb;
+  --panel: #ffffff;
+  --panel-soft: #f7f9fd;
+  --line: #d8e1ef;
+  --line-strong: #b9c9e2;
+  --text: #10223f;
+  --muted: #5c7090;
+  --primary: #2f74ff;
+  --primary-hover: #215fd8;
+  --primary-soft: #e8f0ff;
+  --ok: #0e9f6e;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  width: 620px;
+  min-width: 620px;
+}
+
+body {
+  width: 620px;
+  min-width: 620px;
+  min-height: 520px;
+  max-height: 760px;
+  font-family: "Avenir Next", "SF Pro Text", "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: linear-gradient(180deg, #f7f9fd 0%, #ecf2fb 100%);
+}
+
+.container {
+  width: 620px;
+  min-width: 620px;
+  min-height: 520px;
+  max-height: 760px;
+  padding: 14px;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #b8c7dc #eef3fb;
+}
+
+.hero {
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 12px;
+}
+
+.hero-row {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 10px;
+  align-items: center;
+}
+
+.brand-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 800;
+  color: #13223b;
+  background: linear-gradient(145deg, #ffd47b, #ffb13d);
+  border: 1px solid #f3b04f;
+}
+
+.hero h1 {
+  font-size: 18px;
+  line-height: 1.1;
+  color: #0f2340;
+}
+
+.hero-subtitle {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 5px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--panel-soft);
+}
+
+.tab {
+  padding: 8px 6px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: #4e6382;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 120ms ease;
+}
+
+.tab:hover {
+  background: #edf3ff;
+  color: #203a62;
+}
+
+.tab.active {
+  color: #0f2e5d;
+  border-color: #c7d7ef;
+  background: linear-gradient(180deg, #e8f2ff, #d8e7ff);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.section {
+  margin-bottom: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.section h3 {
+  margin-bottom: 8px;
+  font-size: 15px;
+  color: #15335f;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.input-group label,
+.output-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a6286;
+}
+
+.encoding-select {
+  min-width: 95px;
+  padding: 6px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--line-strong);
+  color: #1e3355;
+  background: #fff;
+}
+
+textarea {
+  width: 100%;
+  min-height: 88px;
+  max-width: 100%;
+  padding: 10px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--line-strong);
+  background: #fff;
+  color: #132846;
+  font-size: 13px;
+  line-height: 1.4;
+  font-family: "SF Mono", "JetBrains Mono", "Menlo", "Consolas", monospace;
+  resize: vertical;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+textarea::placeholder {
+  color: #7a8fae;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #6ea4ff;
+  box-shadow: 0 0 0 2px rgba(60, 120, 255, 0.15);
+}
+
+textarea[readonly] {
+  background: #fbfdff;
+}
+
+.button-row {
+  margin: 9px 0 0;
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  border: 1px solid var(--line-strong);
+  border-radius: 9px;
+  padding: 8px 12px;
+  background: #fff;
+  color: #1f3658;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 120ms ease;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: #8ba6ca;
+  background: #f5f9ff;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn.primary {
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(180deg, var(--primary), #285fe0);
+}
+
+.btn.primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #2a69eb, var(--primary-hover));
+}
+
+.btn.small {
+  padding: 6px 8px;
+  font-size: 11px;
+}
+
+.copy-btn {
+  margin-top: 7px;
+  min-width: 78px;
+}
+
+.copy-btn.copied {
+  border-color: #84d6b6;
+  color: #0b6847;
+  background: #d7f3e8;
+}
+
+.output-group {
+  margin-top: 9px;
+}
+
+.drop-zone {
+  border: 1px dashed #a6bddf;
+  border-radius: 10px;
+  background: #fafcff;
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: 120ms ease;
+}
+
+.drop-zone:hover,
+.drop-zone.drag-over {
+  border-color: #6f9be8;
+  background: #eff5ff;
+}
+
+.drop-zone-content {
+  pointer-events: none;
+}
+
+.drop-icon {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: #5d86d5;
+}
+
+.drop-zone p {
+  font-size: 12px;
+  color: #3f597d;
+}
+
+.drop-zone .small {
+  margin-top: 3px;
+  color: #6f86a8;
+  font-size: 11px;
+}
+
+.image-preview {
+  margin-top: 8px;
+  position: relative;
+  text-align: center;
+}
+
+.image-preview img {
+  max-width: 100%;
+  max-height: 150px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+.image-preview button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+}
+
+.decoded-image-container {
+  min-height: 110px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fbfdff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.decoded-image-container img {
+  max-width: 100%;
+  max-height: 200px;
+  border-radius: 8px;
+}
+
+.placeholder-text {
+  color: #758dad;
+  font-size: 12px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+footer {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+footer p {
+  font-size: 11px;
+  color: #7387a7;
+  text-align: center;
+}
+
+.container::-webkit-scrollbar {
+  width: 10px;
+}
+
+.container::-webkit-scrollbar-track {
+  background: #eef3fb;
+  border-radius: 999px;
+}
+
+.container::-webkit-scrollbar-thumb {
+  background: #b7c7dc;
+  border-radius: 999px;
+  border: 2px solid #eef3fb;
+}
+
+.container::-webkit-scrollbar-thumb:hover {
+  background: #a5b7d0;
+}
